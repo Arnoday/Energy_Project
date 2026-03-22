@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Search History</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <main class="container">
+      <nav class="topnav"><a href="/">Home</a> <a href="/history" class="active">History</a></nav>
+      <h1>Search History</h1>
+      <p class="lead">Recent saved research summaries (most recent first).</p>
+
+      {% if not entries %}
+        <div class="card empty">No saved entries yet.</div>
+      {% else %}
+        <div class="history-grid">
+          {% for e in entries %}
+            <article class="card">
+              <div class="card-head">
+                <div class="card-title">{{ e.query }}</div>
+                <div class="card-time">{{ e.timestamp }}</div>
+              </div>
+              <div class="card-body">
+                <pre>{{ e.summary }}</pre>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="actions"><a href="/" class="btn">New Search</a></div>
+      <footer>Saved for Future</footer>
+    </main>
+  </body>
+</html>

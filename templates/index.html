@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Energy Researcher</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <main class="container">
+      <nav class="topnav"><a href="/">Home</a> <a href="/history">History</a></nav>
+      <header class="hero">
+        <h1>Energy Researcher</h1>
+        <p class="lead">Enter your Query and get a structured summary.</p>
+      </header>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash">
+            {% for category, msg in messages %}
+              <div class="flash-{{ category }}">{{ msg }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      <form method="post" action="/search" class="search-form">
+        <label for="query">Enter your Research query</label>
+        <input id="query" name="query" type="text" placeholder="e.g. latest advancements in solar energy" required />
+        <div class="actions">
+          <button type="submit" class="btn">Search</button>
+        </div>
+      </form>
+      <footer>
+        <small>Results are persisted for Future.</small>
+      </footer>
+    </main>
+  </body>
+</html>
